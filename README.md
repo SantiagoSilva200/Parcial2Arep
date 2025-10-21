@@ -5,7 +5,7 @@ a dos Backends distintos (MathServices1, MathServices2) usando el algoritmo de r
 
 En el proxy, en /resources/static, se encuentra el archivo HTML + JS del servidor. 
 
-![1](C:/Users/santiago.silva-r/Downloads/Parcial2Arep/images/1)
+![1](C:/Users/santiago.silva-r/Downloads/Parcial2Arep/images/1.jpg)
 
 Codigo del Proxy donde se evidencia la carga de los dos backends 
 
@@ -47,8 +47,18 @@ public class ProxyController {
 
 Las dos instancias de MathServices y el Proxy desplegado en AWS
 
-![2](C:/Users/santiago.silva-r/Downloads/Parcial2Arep/images/2)
+![2](C:/Users/santiago.silva-r/Downloads/Parcial2Arep/images/2.jpg)
 
 
+Informacion del Proxy y las instancias, ademas del codigo para desplegar el proyecto a AWS
+
+![3](C:/Users/santiago.silva-r/Downloads/Parcial2Arep/images/2.png)
+
+Despliegue correcto del Proxy en AWS
+
+![4](C:/Users/santiago.silva-r/Downloads/Parcial2Arep/images/2.png)
+
+
+El servicio de MathService quedo incompleto, me falto terminar el algoritmo de Binary
 
 
