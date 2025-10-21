@@ -3,6 +3,13 @@
 En la realizacion del parcial, se creo un proxy, que sirve como Balanceador de Carga para enviar la informacion
 a dos Backends distintos (MathServices1, MathServices2) usando el algoritmo de roundRobin 
 
+En el proxy, en /resources/static, se encuentra el archivo HTML + JS del servidor. 
+
+![1](C:/Users/santiago.silva-r/Downloads/Parcial2Arep/images/1)
+
+Codigo del Proxy donde se evidencia la carga de los dos backends 
+
+
 '''
 @RestController
 public class ProxyController {
@@ -37,4 +44,11 @@ public class ProxyController {
         return ResponseEntity.ok(res);
     }
 '''
+
+Las dos instancias de MathServices y el Proxy desplegado en AWS
+
+![2](C:/Users/santiago.silva-r/Downloads/Parcial2Arep/images/2)
+
+
+
 
