@@ -1,6 +1,6 @@
 package org.example;
-import org.springframework.http.HttpMessage;
-import org.springframework.http.HttpStatus;
+
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -13,50 +13,45 @@ import java.net.URL;
 
 @RestController
 public class ProxyController {
+    private int roundrob = 0;
     private static final String USER_AGENT = "Mozilla/5.0";
-    private int roundRob = 0;
 
     @GetMapping("/linearSearch")
-    public void linearSearch(@RequestParam Integer Value) {
-        String res = "";
-
-        if (roundRob % 2 == 0) {
-            res = HttpURLConnection("http://ec2-34-228-44-145.compute-1.amazonaws.com:8080/linearSearch?value" + Value);
-            System.out.println("Backend 1 Math Service");
+    public ResponseEntity<?> linearSearch(@RequestParam Integer value) throws IOException {
+        String res= "";
+        if (roundrob%2 == 0) {
+            res = HttpConnection("http://ec2-34-228-44-145.compute-1.amazonaws.com:8080/linearSearch="+value);
+            System.out.println("server 1: " + res);
         } else {
-            res = HttpURLConnection("http://ec2-98-81-165-207.compute-1.amazonaws.comlinearSearch?value" + Value);
-            System.out.println("Backend 2 Math Service");
+            res = HttpConnection("http://eec2-98-81-165-207.compute-1.amazonaws.com:8080/linearSearch?value="+value);
+            System.out.println("server 2: " + res);
         }
-
-        roundRob += 1;
-        ;
+        roundrob += 1;
+        return ResponseEntity.ok(res);
     }
 
-    @GetMapping("/BinarySearch")
-    public void BinarySearch(@RequestParam Integer Value) {
-        String res = "";
-
-        if (roundRob % 2 == 0) {
-            res = HttpURLConnection("http://ec2-34-228-44-145.compute-1.amazonaws.com:8080/linearSearch?value" + value);
-            System.out.println("server 1");
+    @GetMapping("/binarySearch")
+    public ResponseEntity<?> binarySearch(@RequestParam Integer value) throws IOException {
+        String res= "";
+        if (roundrob%2 == 0) {
+            res = HttpConnection("http://ec2-34-228-44-145.compute-1.amazonaws.com:8080/linearSearch="+value);
+            System.out.println("server 1: " + res);
         } else {
-            res = HttpURLConnection("http://ec2-98-81-165-207.compute-1.amazonaws.comlinearSearch?value" + value);
-            System.out.println("Server 2");
+            res = HttpConnection("http://eec2-98-81-165-207.compute-1.amazonaws.com:8080/linearSearch?value="+value);
+            System.out.println("server 2: " + res);
         }
-
-        roundRob += 1;
-        ;
+        roundrob += 1;
+        return ResponseEntity.ok(res);
     }
 
 
-    public static void main(String[] args) throws IOException {
-
+    private String HttpConnection(String GET_URL) throws IOException {
         URL obj = new URL(GET_URL);
         HttpURLConnection con = (HttpURLConnection) obj.openConnection();
         con.setRequestMethod("GET");
         con.setRequestProperty("User-Agent", USER_AGENT);
 
-        //The following invocation perform the connection implicitly before getting the code
+//The following invocation perform the connection implicitly before getting the code
         int responseCode = con.getResponseCode();
         System.out.println("GET Response Code :: " + responseCode);
 
@@ -71,15 +66,11 @@ public class ProxyController {
             }
             in.close();
 
-            // print result
             System.out.println(response.toString());
+            return response.toString();
         } else {
             System.out.println("GET request not worked");
+            return "GET request not worked";
         }
-        System.out.println("GET DONE");
     }
-
-}
-
-
 }
